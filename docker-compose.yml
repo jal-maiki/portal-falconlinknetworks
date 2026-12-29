@@ -1,0 +1,15 @@
+services:
+  portal:
+    image: liferay/portal:7.2.0-ga1
+    container_name: workspace-portal
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./portal-ext.properties:/opt/liferay/portal-ext.properties:ro
+      - liferay-data:/opt/liferay/data
+    environment:
+      - LIFERAY_JVM_OPTS=-Xms1g -Xmx2g
+
+volumes:
+  liferay-data:
